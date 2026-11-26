@@ -68,6 +68,11 @@
     if (!panel) return;
     const titleSpan = panel.querySelector('.xvm-lb-title > span:first-child');
     if (titleSpan) titleSpan.textContent = `🎯 ${t('实时流速榜', 'Viral Radar')}`;
+    const langBtn = panel.querySelector('#xvm-lb-lang-btn');
+    if (langBtn) {
+      langBtn.textContent = isZh ? 'EN' : '中';
+      langBtn.title = t('切换为 English', 'Switch to 中文');
+    }
     const sortEl = panel.querySelector('#xvm-lb-sort');
     if (sortEl) {
       const opts = [
@@ -437,6 +442,7 @@
               <option value="views">👁️ ${t('按总浏览量', 'Total Views')}</option>
               <option value="bookmarks">🔖 ${t('按收藏数', 'Bookmarks')}</option>
             </select>
+            <button type="button" id="xvm-lb-lang-btn" class="xvm-lb-icon-btn" style="width:auto;padding:0 5px;font-size:10.5px;font-weight:700;" title="${t('切换为 English', 'Switch to 中文')}">${isZh ? 'EN' : '中'}</button>
             <button type="button" id="xvm-lb-collapse-btn" class="xvm-lb-icon-btn">${leaderboardCollapsed ? '+' : '−'}</button>
           </div>
         </div>
@@ -456,8 +462,26 @@
       }
 
       const collapseBtn = panel.querySelector('#xvm-lb-collapse-btn');
+      const langBtn = panel.querySelector('#xvm-lb-lang-btn');
       const dragHandle = panel.querySelector('#xvm-lb-drag-handle');
       const resizeHandle = panel.querySelector('#xvm-lb-resize-handle');
+
+      if (langBtn) {
+        langBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const nextLang = isZh ? 'en' : 'zh_CN';
+          settings = { ...settings, uiLanguage: nextLang };
+          isZh = computeIsZh(nextLang);
+          window.postMessage(
+            { source: 'XVM_MAIN', type: 'XVM_UPDATE_SETTINGS', payload: { uiLanguage: nextLang } },
+            '*'
+          );
+          refreshLeaderboardChromeLocale();
+          renderFilteredRepliesBanner();
+          refreshAllVisibleTweets();
+          updateLeaderboardPanel();
+        });
+      }
 
       function toggleCollapse(forceState) {
         leaderboardCollapsed = typeof forceState === 'boolean' ? forceState : !leaderboardCollapsed;
