@@ -9,11 +9,19 @@
   if (window.__XVM_CONTENT_INITIALIZED__) return;
   window.__XVM_CONTENT_INITIALIZED__ = true;
 
-  let isZh = /^zh/i.test(navigator.language || 'en');
+  let browserUiLang = navigator.language || 'en';
+  let isZh = /^zh/i.test(browserUiLang);
   const t = (zh, en) => (isZh ? zh : en);
+
+  function computeIsZh(pref) {
+    if (pref === 'zh_CN') return true;
+    if (pref === 'en') return false;
+    return /^zh/i.test(browserUiLang);
+  }
 
   let settings = {
     enabled: true,
+    uiLanguage: 'auto',
     badgeStyle: 'pill',
     showBookmarks: true,
     showLeaderboard: true,
@@ -55,13 +63,48 @@
     return t('正常', 'Normal');
   }
 
+  function refreshLeaderboardChromeLocale() {
+    const panel = document.getElementById('xvm-leaderboard-panel');
+    if (!panel) return;
+    const titleSpan = panel.querySelector('.xvm-lb-title > span:first-child');
+    if (titleSpan) titleSpan.textContent = `🎯 ${t('实时流速榜', 'Viral Radar')}`;
+    const sortEl = panel.querySelector('#xvm-lb-sort');
+    if (sortEl) {
+      const opts = [
+        ['sniperScore', `🎯 ${t('黄金早期(≤1h)', 'Early Momentum')}`],
+        ['viewsPerHour', `⚡ ${t('按流速 (/h)', 'Velocity (/h)')}`],
+        ['viralScore', `🔥 ${t('按爆帖指数', 'Viral Index')}`],
+        ['views', `👁️ ${t('按总浏览量', 'Total Views')}`],
+        ['bookmarks', `🔖 ${t('按收藏数', 'Bookmarks')}`]
+      ];
+      opts.forEach(([val, label]) => {
+        const opt = sortEl.querySelector(`option[value="${val}"]`);
+        if (opt) opt.textContent = label;
+      });
+    }
+    const bodyEl = panel.querySelector('#xvm-lb-body');
+    if (bodyEl) {
+      delete bodyEl.dataset.renderedKey;
+      delete bodyEl.dataset.renderedState;
+    }
+  }
+
   window.addEventListener('message', (event) => {
     if (event.source !== window || !event.data || event.data.source !== 'XVM_BRIDGE') return;
     if (event.data.uiLang) {
-      isZh = /^zh/i.test(event.data.uiLang);
+      browserUiLang = event.data.uiLang;
     }
     if (event.data.type === 'XVM_SETTINGS_SYNC' && event.data.payload) {
+      const prevIsZh = isZh;
       settings = { ...settings, ...event.data.payload };
+      isZh = computeIsZh(settings.uiLanguage);
+      if (prevIsZh !== isZh) {
+        refreshLeaderboardChromeLocale();
+        renderFilteredRepliesBanner();
+        document.querySelectorAll('.xvm-md-copy-btn').forEach((btn) => {
+          btn.title = t('复制推文为 Markdown', 'Copy post as Markdown');
+        });
+      }
       if (window.XVMImageViewer) {
         window.XVMImageViewer.setEnabled(settings.enableImageViewer);
       }

@@ -5,6 +5,7 @@
 
 const DEFAULT_SETTINGS = {
   enabled: true,
+  uiLanguage: 'auto', // 'auto' | 'en' | 'zh_CN'
   badgeStyle: 'pill',
   showBookmarks: true,
   showLeaderboard: true,

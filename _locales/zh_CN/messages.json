@@ -88,5 +88,8 @@
   },
   "resetMsg": {
     "message": "已恢复默认设置"
+  },
+  "langAuto": {
+    "message": "自动"
   }
 }

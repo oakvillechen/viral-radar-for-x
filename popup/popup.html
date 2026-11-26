@@ -14,10 +14,17 @@
         <div class="sub" data-i18n="popupSub">100% Local · Zero Tracking</div>
       </div>
     </div>
-    <label class="switch" title="Enable">
-      <input type="checkbox" id="enabled" checked />
-      <span class="slider"></span>
-    </label>
+    <div class="header-right">
+      <select id="uiLanguage" class="lang-select" title="Language / 语言">
+        <option value="auto" data-i18n="langAuto">Auto</option>
+        <option value="en">EN</option>
+        <option value="zh_CN">中文</option>
+      </select>
+      <label class="switch" title="Enable">
+        <input type="checkbox" id="enabled" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
   </header>
 
   <section class="card">

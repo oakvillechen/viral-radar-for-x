@@ -88,5 +88,8 @@
   },
   "resetMsg": {
     "message": "Defaults restored"
+  },
+  "langAuto": {
+    "message": "Auto"
   }
 }

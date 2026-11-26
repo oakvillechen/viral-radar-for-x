@@ -1,5 +1,31 @@
 const $ = (id) => document.getElementById(id);
-const msg = (key, fallback = '') => chrome.i18n.getMessage(key) || fallback;
+
+let activeDict = null;
+
+function resolveLocale(pref) {
+  if (pref === 'en' || pref === 'zh_CN') return pref;
+  const ui = chrome.i18n?.getUILanguage?.() || navigator.language || 'en';
+  return /^zh/i.test(ui) ? 'zh_CN' : 'en';
+}
+
+async function loadLocaleDict(pref) {
+  const loc = resolveLocale(pref);
+  try {
+    const res = await fetch(chrome.runtime.getURL(`_locales/${loc}/messages.json`));
+    if (res.ok) {
+      activeDict = await res.json();
+      return;
+    }
+  } catch (_) {}
+  activeDict = null;
+}
+
+function msg(key, fallback = '') {
+  if (activeDict && activeDict[key] && activeDict[key].message) {
+    return activeDict[key].message;
+  }
+  return chrome.i18n.getMessage(key) || fallback;
+}
 
 function applyI18n() {
   document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -32,6 +58,7 @@ function parseList(str) {
 
 function populate(s) {
   $('enabled').checked = s.enabled !== false;
+  $('uiLanguage').value = s.uiLanguage || 'auto';
   $('badgeStyle').value = s.badgeStyle || 'pill';
   $('showBookmarks').checked = s.showBookmarks !== false;
   $('showLeaderboard').checked = s.showLeaderboard !== false;
@@ -49,6 +76,7 @@ function populate(s) {
 function collect() {
   return {
     enabled: $('enabled').checked,
+    uiLanguage: $('uiLanguage').value || 'auto',
     badgeStyle: $('badgeStyle').value,
     showBookmarks: $('showBookmarks').checked,
     showLeaderboard: $('showLeaderboard').checked,
@@ -66,23 +94,31 @@ function collect() {
 
 async function saveNow() {
   try {
+    const next = collect();
+    await loadLocaleDict(next.uiLanguage);
+    applyI18n();
     const res = await chrome.runtime.sendMessage({
       type: 'XVM_SAVE_SETTINGS',
-      settings: collect()
+      settings: next
     });
     if (res && res.ok) showToast(msg('savedMsg', 'Saved'));
   } catch (_) {}
 }
 
 async function init() {
-  applyI18n();
+  let settings = { uiLanguage: 'auto' };
   try {
     const res = await chrome.runtime.sendMessage({ type: 'XVM_GET_SETTINGS' });
-    if (res && res.settings) populate(res.settings);
+    if (res && res.settings) settings = res.settings;
   } catch (_) {}
+
+  await loadLocaleDict(settings.uiLanguage || 'auto');
+  applyI18n();
+  populate(settings);
 
   const ids = [
     'enabled',
+    'uiLanguage',
     'badgeStyle',
     'showBookmarks',
     'showLeaderboard',
@@ -104,6 +140,8 @@ async function init() {
     try {
       const res = await chrome.runtime.sendMessage({ type: 'XVM_RESET_SETTINGS' });
       if (res && res.settings) {
+        await loadLocaleDict(res.settings.uiLanguage || 'auto');
+        applyI18n();
         populate(res.settings);
         showToast(msg('resetMsg', 'Defaults restored'));
       }

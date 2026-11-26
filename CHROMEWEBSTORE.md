@@ -126,6 +126,7 @@ chenguodong@gmail.com
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.0.1 | 2026-11-26 | Added manual language switcher (`Auto / EN / 中文`) in the toolbar popup with live in-page language switching. | Draft |
 | 1.0.0 | 2026-11-26 | Uploaded to CWS (Item ID: fpcjpkkbnckphagninkjgpaibeclbgnj). | Draft |
 
 ## Review Notes
