@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "爆款雷达 for X"
+  },
+  "extDesc": {
+    "message": "在 X 时间线实时显示推文浏览流速徽章、爆帖指数卡片、实时流速排行榜、一键复制 Markdown 与评论区垃圾回复折叠。"
+  },
+  "popupTitle": {
+    "message": "爆款雷达 for X"
+  },
+  "popupSub": {
+    "message": "纯本地计算 · 零数据上传"
+  },
+  "enableMaster": {
+    "message": "在 X 上启用"
+  },
+  "secDisplay": {
+    "message": "显示与阅读增强"
+  },
+  "badgeStyle": {
+    "message": "流速徽章样式"
+  },
+  "badgePill": {
+    "message": "胶囊样式 (Pill)"
+  },
+  "badgeInline": {
+    "message": "紧凑行内 (Inline)"
+  },
+  "showBookmarks": {
+    "message": "操作栏直接显示收藏数"
+  },
+  "showLeaderboard": {
+    "message": "显示右下角实时流速排行榜"
+  },
+  "enableImageViewer": {
+    "message": "增强灯箱滚轮缩放与长图阅读"
+  },
+  "secRate": {
+    "message": "时间线低流速过滤"
+  },
+  "enableRateFilter": {
+    "message": "自动隐藏低于阈值的低热推文"
+  },
+  "minVpmShort": {
+    "message": "短推最低流速 (浏览/分钟)"
+  },
+  "minVpmLong": {
+    "message": "长文最低流速 (≥600字)"
+  },
+  "minTotalViews": {
+    "message": "最低总浏览量"
+  },
+  "secSpam": {
+    "message": "评论区反垃圾与重点账号"
+  },
+  "enableSpamFilter": {
+    "message": "自动折叠评论区引流/垃圾回复"
+  },
+  "spamStrength": {
+    "message": "拦截强度"
+  },
+  "strengthRelaxed": {
+    "message": "宽松 (仅诈骗/钓鱼)"
+  },
+  "strengthStandard": {
+    "message": "标准 (拦截引流/垃圾)"
+  },
+  "strengthStrict": {
+    "message": "严格 (含纯表情水贴)"
+  },
+  "blockedKeywordsLabel": {
+    "message": "自定义屏蔽关键词 (逗号分隔)"
+  },
+  "blockedKeywordsPh": {
+    "message": "例如: 免费领, 看置顶, airdrop"
+  },
+  "anchorHandlesLabel": {
+    "message": "⭐ 重点关注大V账号 (逗号分隔，雷达优先高亮)"
+  },
+  "anchorHandlesPh": {
+    "message": "例如: karpathy, sama"
+  },
+  "btnReset": {
+    "message": "恢复默认设置"
+  },
+  "savedMsg": {
+    "message": "已保存"
+  },
+  "resetMsg": {
+    "message": "已恢复默认设置"
+  }
+}

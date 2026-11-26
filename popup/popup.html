@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Viral Radar for X</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="../icons/icon32.png" alt="" class="logo" />
+      <div>
+        <div class="title" data-i18n="popupTitle">Viral Radar for X</div>
+        <div class="sub" data-i18n="popupSub">100% Local · Zero Tracking</div>
+      </div>
+    </div>
+    <label class="switch" title="Enable">
+      <input type="checkbox" id="enabled" checked />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="card">
+    <div class="card-title" data-i18n="secDisplay">Display &amp; Reader</div>
+    <div class="row">
+      <span data-i18n="badgeStyle">Badge style</span>
+      <select id="badgeStyle">
+        <option value="pill" data-i18n="badgePill">Pill</option>
+        <option value="inline" data-i18n="badgeInline">Inline compact</option>
+      </select>
+    </div>
+    <label class="check-row">
+      <input type="checkbox" id="showBookmarks" checked />
+      <span data-i18n="showBookmarks">Show bookmark count in action bar</span>
+    </label>
+    <label class="check-row">
+      <input type="checkbox" id="showLeaderboard" checked />
+      <span data-i18n="showLeaderboard">Show floating live leaderboard</span>
+    </label>
+    <label class="check-row">
+      <input type="checkbox" id="enableImageViewer" checked />
+      <span data-i18n="enableImageViewer">Enhanced zoomable image viewer</span>
+    </label>
+  </section>
+
+  <section class="card">
+    <div class="card-title" data-i18n="secRate">Velocity Feed Filter</div>
+    <label class="check-row accent">
+      <input type="checkbox" id="rateFilterEnabled" />
+      <span data-i18n="enableRateFilter">Hide low-velocity posts on timeline</span>
+    </label>
+    <div class="row">
+      <span data-i18n="minVpmShort">Short post min views/min</span>
+      <input type="number" id="minViewsPerMinShort" min="0" step="1" value="10" />
+    </div>
+    <div class="row">
+      <span data-i18n="minVpmLong">Long post min views/min (≥600 chars)</span>
+      <input type="number" id="minViewsPerMinLong" min="0" step="1" value="5" />
+    </div>
+    <div class="row">
+      <span data-i18n="minTotalViews">Minimum total views</span>
+      <input type="number" id="minTotalViews" min="0" step="100" value="500" />
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title" data-i18n="secSpam">Reply Spam Filter &amp; Anchors</div>
+    <label class="check-row accent">
+      <input type="checkbox" id="contentFilterEnabled" checked />
+      <span data-i18n="enableSpamFilter">Auto-fold spam &amp; promo replies</span>
+    </label>
+    <div class="row">
+      <span data-i18n="spamStrength">Filter strength</span>
+      <select id="contentFilterStrength">
+        <option value="relaxed" data-i18n="strengthRelaxed">Relaxed</option>
+        <option value="standard" data-i18n="strengthStandard">Standard</option>
+        <option value="strict" data-i18n="strengthStrict">Strict</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="customBlockedKeywords" data-i18n="blockedKeywordsLabel">Custom muted keywords</label>
+      <input type="text" id="customBlockedKeywords" data-i18n-ph="blockedKeywordsPh" placeholder="e.g. airdrop, telegram" />
+    </div>
+    <div class="field">
+      <label for="anchorHandles" data-i18n="anchorHandlesLabel">Priority accounts to highlight</label>
+      <input type="text" id="anchorHandles" data-i18n-ph="anchorHandlesPh" placeholder="e.g. karpathy, sama" />
+    </div>
+  </section>
+
+  <footer class="footer">
+    <button type="button" id="resetBtn" class="btn" data-i18n="btnReset">Reset Defaults</button>
+    <span id="toast" class="toast"></span>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

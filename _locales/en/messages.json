@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Viral Radar for X"
+  },
+  "extDesc": {
+    "message": "Display real-time post velocity badges, viral scorecards, live leaderboards, Markdown export, and spam reply folding on X."
+  },
+  "popupTitle": {
+    "message": "Viral Radar for X"
+  },
+  "popupSub": {
+    "message": "100% Local · Zero Tracking"
+  },
+  "enableMaster": {
+    "message": "Enable on X"
+  },
+  "secDisplay": {
+    "message": "Display & Reader"
+  },
+  "badgeStyle": {
+    "message": "Badge style"
+  },
+  "badgePill": {
+    "message": "Pill"
+  },
+  "badgeInline": {
+    "message": "Inline compact"
+  },
+  "showBookmarks": {
+    "message": "Show bookmark count in action bar"
+  },
+  "showLeaderboard": {
+    "message": "Show floating live leaderboard"
+  },
+  "enableImageViewer": {
+    "message": "Enhanced zoomable image viewer"
+  },
+  "secRate": {
+    "message": "Velocity Feed Filter"
+  },
+  "enableRateFilter": {
+    "message": "Hide low-velocity posts on timeline"
+  },
+  "minVpmShort": {
+    "message": "Short post min views/min"
+  },
+  "minVpmLong": {
+    "message": "Long post min views/min (≥600 chars)"
+  },
+  "minTotalViews": {
+    "message": "Minimum total views"
+  },
+  "secSpam": {
+    "message": "Reply Spam Filter & Anchors"
+  },
+  "enableSpamFilter": {
+    "message": "Auto-fold spam & promo replies"
+  },
+  "spamStrength": {
+    "message": "Filter strength"
+  },
+  "strengthRelaxed": {
+    "message": "Relaxed (scams/phishing)"
+  },
+  "strengthStandard": {
+    "message": "Standard (spam/promo)"
+  },
+  "strengthStrict": {
+    "message": "Strict (incl. emoji-only)"
+  },
+  "blockedKeywordsLabel": {
+    "message": "Custom muted keywords (comma-separated)"
+  },
+  "blockedKeywordsPh": {
+    "message": "e.g. airdrop, telegram, promo"
+  },
+  "anchorHandlesLabel": {
+    "message": "Priority accounts to highlight (comma-separated)"
+  },
+  "anchorHandlesPh": {
+    "message": "e.g. karpathy, sama"
+  },
+  "btnReset": {
+    "message": "Reset Defaults"
+  },
+  "savedMsg": {
+    "message": "Saved"
+  },
+  "resetMsg": {
+    "message": "Defaults restored"
+  }
+}
