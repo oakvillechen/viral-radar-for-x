@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="viral" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <!-- Header bar -->
+  <rect x="0" y="0" width="1280" height="68" fill="#0f172a"/>
+  <line x1="0" y1="68" x2="1280" y2="68" stroke="#1e293b" stroke-width="2"/>
+  <text x="48" y="42" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="800" fill="#f8fafc">Viral Radar for X</text>
+  <rect x="242" y="21" width="230" height="28" rx="14" fill="rgba(14,165,233,0.16)" stroke="rgba(56,189,248,0.45)"/>
+  <text x="357" y="40" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#7dd3fc" text-anchor="middle">Real-Time Velocity &amp; Scorecards</text>
+
+  <!-- Main Timeline Column -->
+  <rect x="64" y="96" width="730" height="668" rx="16" fill="#000000" stroke="#2f3336" stroke-width="1.5"/>
+  <!-- Tweet 1 -->
+  <circle cx="110" cy="146" r="22" fill="#1d4ed8"/>
+  <text x="110" y="153" font-family="-apple-system,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">AK</text>
+  <text x="146" y="142" font-family="-apple-system,sans-serif" font-size="16" font-weight="700" fill="#e7e9ea">Alex K.</text>
+  <text x="208" y="142" font-family="-apple-system,sans-serif" font-size="14" fill="#71767b">@alexdev · 24m</text>
+  <!-- Viral Pill Badge -->
+  <rect x="330" y="124" width="166" height="26" rx="13" fill="url(#viral)"/>
+  <text x="413" y="141" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="800" fill="#fff" text-anchor="middle">🔥 28.4K/h · Score 92</text>
+  <rect x="504" y="124" width="74" height="26" rx="13" fill="rgba(16,185,129,0.18)" stroke="rgba(16,185,129,0.5)"/>
+  <text x="541" y="141" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#34d399" text-anchor="middle">🎯 Fresh</text>
+  <text x="146" y="176" font-family="-apple-system,sans-serif" font-size="15.5" fill="#e7e9ea">We benchmarked local inference latency across 6 open models today.</text>
+  <text x="146" y="201" font-family="-apple-system,sans-serif" font-size="15.5" fill="#e7e9ea">Cold-start memory bandwidth mattered 3x more than parameter count.</text>
+  <!-- Action Bar with Bookmark Count + MD -->
+  <text x="146" y="240" font-family="-apple-system,sans-serif" font-size="13.5" fill="#71767b">💬 184      🔁 642      ❤️ 3.9K      📊 11.4K      🔖</text>
+  <text x="510" y="240" font-family="-apple-system,sans-serif" font-size="13.5" font-weight="700" fill="#38bdf8">1.2K</text>
+  <rect x="564" y="222" width="46" height="24" rx="12" fill="rgba(56,189,248,0.15)" stroke="#38bdf8"/>
+  <text x="587" y="238" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#7dd3fc" text-anchor="middle">MD</text>
+  <line x1="64" y1="264" x2="794" y2="264" stroke="#2f3336"/>
+
+  <!-- Hover Scorecard Floating over Tweet 1/2 -->
+  <rect x="330" y="274" width="320" height="204" rx="14" fill="#16181c" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="348" y="302" font-family="-apple-system,sans-serif" font-size="14" font-weight="700" fill="#fff">🔥 Viral Index 92 · Early 96</text>
+  <rect x="580" y="285" width="54" height="22" rx="11" fill="rgba(249,115,22,0.2)" stroke="#f97316"/>
+  <text x="607" y="300" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#fb923c" text-anchor="middle">Viral</text>
+  <line x1="348" y1="316" x2="632" y2="316" stroke="#2f3336"/>
+  <text x="348" y="340" font-family="-apple-system,sans-serif" font-size="11.5" fill="#8b98a5">Live Velocity (40%)</text>
+  <text x="348" y="359" font-family="-apple-system,sans-serif" font-size="14" font-weight="700" fill="#f8fafc">28,400 /h</text>
+  <text x="500" y="340" font-family="-apple-system,sans-serif" font-size="11.5" fill="#8b98a5">Engagement (25%)</text>
+  <text x="500" y="359" font-family="-apple-system,sans-serif" font-size="14" font-weight="700" fill="#34d399">5.84%</text>
+  <text x="348" y="396" font-family="-apple-system,sans-serif" font-size="11.5" fill="#8b98a5">Repost/Like (20%)</text>
+  <text x="348" y="415" font-family="-apple-system,sans-serif" font-size="14" font-weight="700" fill="#f8fafc">16.5%</text>
+  <text x="500" y="396" font-family="-apple-system,sans-serif" font-size="11.5" fill="#8b98a5">Bookmark/Like (15%)</text>
+  <text x="500" y="415" font-family="-apple-system,sans-serif" font-size="14" font-weight="700" fill="#38bdf8">30.8%</text>
+  <line x1="348" y1="436" x2="632" y2="436" stroke="#2f3336"/>
+  <text x="348" y="460" font-family="-apple-system,sans-serif" font-size="12" fill="#94a3b8">Views 11,400   ·   Bookmarks 1,210   ·   🎯 Fresh</text>
+
+  <!-- Tweet 2 below -->
+  <circle cx="110" cy="542" r="22" fill="#0f766e"/>
+  <text x="110" y="549" font-family="-apple-system,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">MR</text>
+  <text x="146" y="538" font-family="-apple-system,sans-serif" font-size="16" font-weight="700" fill="#e7e9ea">Maya R.</text>
+  <text x="214" y="538" font-family="-apple-system,sans-serif" font-size="14" fill="#71767b">@mayaresearch · 48m</text>
+  <rect x="372" y="520" width="154" height="26" rx="13" fill="url(#hot)"/>
+  <text x="449" y="537" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="800" fill="#fff" text-anchor="middle">🚀 6.8K/h · Score 71</text>
+  <text x="146" y="572" font-family="-apple-system,sans-serif" font-size="15.5" fill="#e7e9ea">Clean breakdown of the new browser rendering pipeline improvements.</text>
+  <!-- Spam reply banner -->
+  <rect x="86" y="630" width="684" height="44" rx="10" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.4)"/>
+  <text x="106" y="657" font-family="-apple-system,sans-serif" font-size="13.5" font-weight="600" fill="#6ee7b7">🛡️ Auto-folded 9 spam replies — Viral Radar</text>
+  <rect x="680" y="639" width="72" height="26" rx="13" fill="#1e293b" stroke="#475569"/>
+  <text x="716" y="656" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#e2e8f0" text-anchor="middle">Show</text>
+
+  <!-- Right Floating Leaderboard Panel -->
+  <rect x="836" y="96" width="380" height="510" rx="16" fill="#15202b" stroke="#38444d" stroke-width="1.5"/>
+  <text x="858" y="132" font-family="-apple-system,sans-serif" font-size="16" font-weight="800" fill="#fff">🎯 Viral Radar</text>
+  <rect x="984" y="114" width="34" height="22" rx="11" fill="#1d9bf0"/>
+  <text x="1001" y="129" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">48</text>
+  <rect x="1032" y="112" width="162" height="28" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="1113" y="130" font-family="-apple-system,sans-serif" font-size="12" fill="#e2e8f0" text-anchor="middle">🎯 Early Momentum ▾</text>
+  <line x1="836" y1="152" x2="1216" y2="152" stroke="#2f3336"/>
+
+  <!-- Leaderboard Row 1 -->
+  <rect x="852" y="168" width="348" height="74" rx="10" fill="#1e293b"/>
+  <text x="870" y="210" font-family="-apple-system,sans-serif" font-size="15" font-weight="800" fill="#fb923c">1</text>
+  <text x="896" y="194" font-family="-apple-system,sans-serif" font-size="13.5" font-weight="700" fill="#fff">⭐ @alexdev · 24m</text>
+  <text x="896" y="216" font-family="-apple-system,sans-serif" font-size="12" fill="#94a3b8">We benchmarked local inference latency...</text>
+  <text x="1186" y="194" font-family="-apple-system,sans-serif" font-size="13" font-weight="800" fill="#fb923c" text-anchor="end">🔥 28.4K/h</text>
+  <text x="1186" y="216" font-family="-apple-system,sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="end">Early 96 · 🔖 1.2K</text>
+
+  <!-- Leaderboard Row 2 -->
+  <rect x="852" y="254" width="348" height="74" rx="10" fill="#192330"/>
+  <text x="870" y="296" font-family="-apple-system,sans-serif" font-size="15" font-weight="800" fill="#38bdf8">2</text>
+  <text x="896" y="280" font-family="-apple-system,sans-serif" font-size="13.5" font-weight="700" fill="#fff">@mayaresearch · 48m</text>
+  <text x="896" y="302" font-family="-apple-system,sans-serif" font-size="12" fill="#94a3b8">Clean breakdown of the new browser...</text>
+  <text x="1186" y="280" font-family="-apple-system,sans-serif" font-size="13" font-weight="800" fill="#38bdf8" text-anchor="end">🚀 6.8K/h</text>
+  <text x="1186" y="302" font-family="-apple-system,sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="end">Early 78 · 🔖 410</text>
+
+  <!-- Leaderboard Row 3 -->
+  <rect x="852" y="340" width="348" height="74" rx="10" fill="#192330"/>
+  <text x="870" y="382" font-family="-apple-system,sans-serif" font-size="15" font-weight="800" fill="#38bdf8">3</text>
+  <text x="896" y="366" font-family="-apple-system,sans-serif" font-size="13.5" font-weight="700" fill="#fff">@designnotes · 1.2h</text>
+  <text x="896" y="388" font-family="-apple-system,sans-serif" font-size="12" fill="#94a3b8">Why typography hierarchy beats drop...</text>
+  <text x="1186" y="366" font-family="-apple-system,sans-serif" font-size="13" font-weight="800" fill="#38bdf8" text-anchor="end">🚀 4.9K/h</text>
+  <text x="1186" y="388" font-family="-apple-system,sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="end">Early 69 · 🔖 620</text>
+
+  <!-- Leaderboard Row 4 -->
+  <rect x="852" y="426" width="348" height="74" rx="10" fill="#192330"/>
+  <text x="870" y="468" font-family="-apple-system,sans-serif" font-size="15" font-weight="800" fill="#94a3b8">4</text>
+  <text x="896" y="452" font-family="-apple-system,sans-serif" font-size="13.5" font-weight="700" fill="#fff">@infra_eng · 2.1h</text>
+  <text x="896" y="474" font-family="-apple-system,sans-serif" font-size="12" fill="#94a3b8">Postmortem: how one missing timeout...</text>
+  <text x="1186" y="452" font-family="-apple-system,sans-serif" font-size="13" font-weight="800" fill="#38bdf8" text-anchor="end">🚀 3.1K/h</text>
+  <text x="1186" y="474" font-family="-apple-system,sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="end">Early 61 · 🔖 295</text>
+
+  <!-- Bottom privacy pill -->
+  <rect x="836" y="630" width="380" height="58" rx="14" fill="#1e293b" stroke="#334155"/>
+  <text x="1026" y="655" font-family="-apple-system,sans-serif" font-size="13.5" font-weight="700" fill="#7dd3fc" text-anchor="middle">100% Local Processing · Minimal Storage Only</text>
+  <text x="1026" y="675" font-family="-apple-system,sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">English &amp; 中文 Auto-Localized · Zero Tracking</text>
+</svg>
